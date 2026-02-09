@@ -194,7 +194,7 @@
             "Valentine's Day is almost here...",
             "And I have an important question to ask",
             "Will you please be my Valentine 🙏🏽",
-            "If you answer no, this is who you are saying no to: <img src='sad_face.JPG' alt='Sad face' style='width:150px; height:150px; vertical-align:middle; border-radius:10px;'>"
+            "If you answer no, this is who you are saying no to: <img src='sad_face.jpg' alt='Sad face' style='width:150px; height:150px; vertical-align:middle; border-radius:10px;'>"
         ];
 
         // Function to create floating hearts (less dense for cleanliness)
@@ -228,7 +228,7 @@
                 // After all messages, update message to remove image and show heart and image
                 document.getElementById('message').textContent = "Will you please be my Valentine 🙏🏽";
                 document.getElementById('heart').style.display = 'block';
-                document.getElementById('imageContainer').innerHTML = '<img src="us_together.JPG" alt="Us together!">';
+                document.getElementById('imageContainer').innerHTML = '<img src="us_together.jpg" alt="Us together!">';
                 document.getElementById('response').innerHTML = '';
                 // Start floating hearts (less frequent)
                 setInterval(createHeart, 500);
