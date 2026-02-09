@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Will You Be My Valentine?</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(to bottom, #ffe6f2, #ffb3d9);
+            color: #d63384;
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            overflow-x: hidden;
+        }
+        .container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            max-width: 1000px;
+            flex: 1;
+            gap: 20px;
+            border: 2px solid rgba(255, 105, 180, 0.3);
+            border-radius: 20px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            position: relative;
+            z-index: 10;
+        }
+        .side-image {
+            flex: 1;
+            max-width: 180px;
+            display: flex;
+            justify-content: center;
+        }
+        .side-image img {
+            width: 100%;
+            max-width: 180px;
+            height: auto;
+            border-radius: 15px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+        .main-content {
+            flex: 2;
+            text-align: center;
+            padding: 20px;
+            z-index: 20;
+            position: relative;
+        }
+        #message {
+            font-size: 26px;
+            margin: 20px 0;
+            opacity: 0;
+            animation: fadeIn 1s ease-in-out forwards;
+            background: rgba(255, 255, 255, 0.8);
+            padding: 10px;
+            border-radius: 10px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+        }
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+        #heart {
+            font-size: 50px;
+            display: none;
+            animation: fadeIn 1s ease-in-out;
+            margin: 10px 0;
+        }
+        .floating-heart {
+            position: absolute;
+            font-size: 25px;
+            animation: float 4s ease-in-out infinite;
+            pointer-events: none;
+            z-index: 5;
+        }
+        @keyframes float {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 0.7; }
+            100% { transform: translateY(-100px) rotate(360deg); opacity: 0; }
+        }
+        button {
+            font-size: 16px;
+            padding: 10px 20px;
+            margin: 8px;
+            background: linear-gradient(45deg, #ff69b4, #ff1493);
+            color: white;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            box-shadow: 0 3px 6px rgba(0,0,0,0.2);
+            transition: transform 0.2s ease;
+            z-index: 30;
+            position: relative;
+        }
+        button:hover {
+            transform: scale(1.05);
+        }
+        button:active {
+            transform: scale(0.95);
+        }
+        #response {
+            font-size: 18px;
+            margin-top: 15px;
+            z-index: 20;
+        }
+        #imageContainer img {
+            display: block;
+            margin: 15px auto;
+            max-width: 220px;
+            max-height: 220px;
+            border-radius: 15px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+            animation: fadeIn 1s ease-in-out;
+            z-index: 15;
+        }
+        .popup-image {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            max-width: 250px;
+            max-height: 250px;
+            border-radius: 15px;
+            box-shadow: 0 6px 12px rgba(0,0,0,0.4);
+            z-index: 50;
+            animation: fadeIn 1s ease-in-out;
+        }
+        footer {
+            margin-top: 20px;
+            text-align: center;
+            font-size: 14px;
+            color: #d63384;
+            z-index: 10;
+            position: relative;
+        }
+        footer::before {
+            content: '💖 💕 💖';
+            display: block;
+            font-size: 18px;
+            margin-bottom: 5px;
+        }
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column;
+                gap: 10px;
+                padding: 15px;
+            }
+            .side-image {
+                max-width: 120px;
+            }
+            #message {
+                font-size: 22px;
+            }
+            .floating-heart {
+                font-size: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Left Side Image -->
+        <div class="side-image">
+            <img src="side_left.jpg" alt="Cute side pic!">
+        </div>
+        
+        <!-- Main Content -->
+        <div class="main-content">
+            <h1>Valentine's Day Surprise! 💕</h1>
+            <div id="message">Wassup Babygirl</div>
+            <div id="heart">♥</div>
+            <div id="imageContainer"></div>
+            <div id="response"></div>
+        </div>
+        
+        <!-- Right Side Image -->
+        <div class="side-image">
+            <img src="side_right.jpg" alt="Another cute side pic!">
+        </div>
+    </div>
+    
+    <footer>Made with love 💕</footer>
+
+    <script>
+        let messageIndex = 0;
+        const messages = [
+            "Wassup Babygirl",
+            "Valentine's Day is almost here...",
+            "And I have an important question to ask",
+            "Will you please be my Valentine 🙏🏽",
+            "If you answer no, this is who you are saying no to: <img src='sad_face.jpg' alt='Sad face' style='width:150px; height:150px; vertical-align:middle; border-radius:10px;'>"
+        ];
+
+        // Function to create floating hearts (less dense for cleanliness)
+        function createHeart() {
+            const heartEmojis = ['♥', '💖'];
+            const heart = document.createElement('div');
+            heart.className = 'floating-heart';
+            heart.textContent = heartEmojis[Math.floor(Math.random() * heartEmojis.length)];
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.fontSize = (Math.random() * 15 + 20) + 'px'; // Smaller, consistent size
+            heart.style.animationDelay = Math.random() * 3 + 's';
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 4000);
+        }
+
+        // Function to show the current message and Next button
+        function showMessage() {
+            if (messageIndex < messages.length) {
+                // Use innerHTML for the last message to render the image
+                if (messageIndex === messages.length - 1) {
+                    document.getElementById('message').innerHTML = messages[messageIndex];
+                } else {
+                    document.getElementById('message').textContent = messages[messageIndex];
+                }
+                document.getElementById('response').innerHTML = '<button id="nextBtn">Next 💖</button>';
+                document.getElementById('nextBtn').addEventListener('click', () => {
+                    messageIndex++;
+                    showMessage();
+                });
+            } else {
+                // After all messages, update message to remove image and show heart and image
+                document.getElementById('message').textContent = "Will you please be my Valentine 🙏🏽";
+                document.getElementById('heart').style.display = 'block';
+                document.getElementById('imageContainer').innerHTML = '<img src="us_together.jpg" alt="Us together!">';
+                document.getElementById('response').innerHTML = '';
+                // Start floating hearts (less frequent)
+                setInterval(createHeart, 500);
+                // Show yes/no buttons after a short delay
+                setTimeout(() => {
+                    document.getElementById('response').innerHTML = `
+                        <p>So, what's your answer?</p>
+                        <button id="yesBtn">Yes! 😍</button>
+                        <button id="noBtn">No 😅</button>
+                    `;
+                    // Add event listeners
+                    document.getElementById('yesBtn').addEventListener('click', () => respond('yes'));
+                    const noBtn = document.getElementById('noBtn');
+                    noBtn.addEventListener('click', () => {
+                        // Move the button within the visible client area, ensuring it stays fully on-screen
+                        const btnWidth = 120; // Approximate button width
+                        const btnHeight = 40; // Approximate button height
+                        const footerHeight = 100; // Buffer for footer
+                        const maxX = document.documentElement.clientWidth - btnWidth;
+                        const maxY = document.documentElement.clientHeight - btnHeight - footerHeight;
+                        const randomX = Math.random() * maxX;
+                        const randomY = Math.random() * maxY;
+                        noBtn.style.position = 'absolute';
+                        noBtn.style.left = randomX + 'px';
+                        noBtn.style.top = randomY + 'px';
+                        noBtn.style.zIndex = '40'; // Ensure it stays on top
+                    });
+                }, 1500);
+            }
+        }
+
+        // Function to handle response
+        function respond(answer) {
+            document.getElementById('response').innerHTML = '';
+            if (answer === 'yes') {
+                document.getElementById('message').textContent = "Good girl! You will get backshots for saying yes 😘💖";
+                document.getElementById('imageContainer').innerHTML += '<img src="celebration_pic.jpg" alt="Celebration time!">';
+                // Explode more hearts
+                for (let i = 0; i < 25; i++) {
+                    setTimeout(createHeart, i * 100);
+                }
+            } else {
+                // This won't be triggered now, but kept for completeness
+                document.getElementById('message').textContent = "Aww, but you're still my Valentine! 😘 Even if you say no, love you forever! ❤️ No pressure, just lots of love!";
+                document.getElementById('imageContainer').innerHTML += '<img src="comfort_pic.jpg" alt="Still my Valentine!">';
+                // Show a comforting image instead of emoji
+                const comfortImg = document.createElement('img');
+                comfortImg.src = 'comfort_no.jpg';
+                comfortImg.alt = 'Comforting pic!';
+                comfortImg.className = 'popup-image';
+                document.body.appendChild(comfortImg);
+                setTimeout(() => comfortImg.remove(), 3000);
+            }
+            // Add final message and WhatsApp button
+            setTimeout(() => {
+                document.getElementById('response').innerHTML = `
+                    <p>Good Girl!</p>
+                    <a href="https://wa.me/60127918481" target="_blank" style="text-decoration: none;">
+                        <button style="background: linear-gradient(45deg, #25d366, #128c7e); margin-top: 10px;">Hit me up and confirm the plan 😘</button>
+                    </a>
+                `;
+            }, 2500);
+        }
+
+        // Start the sequence
+        showMessage();
+    </script>
+</body>
+</html>
